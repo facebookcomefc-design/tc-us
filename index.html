@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T.C.Usd Services</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+.splash{position:fixed;inset:0;background:#111827;display:flex;align-items:center;justify-content:center;z-index:99;transition:opacity .4s}
+.logo-wrap{text-align:center;color:#fff}.logo{width:82px;height:82px;border-radius:24px;background:linear-gradient(135deg,#6d5dfc,#18b6ff);display:grid;place-items:center;font-size:28px;font-weight:800;margin:auto;box-shadow:0 15px 40px #0006}.logo-wrap h1{margin:18px 0 4px}.logo-wrap p{margin:0;color:#b9c1d0}
+.app{max-width:520px;margin:auto;min-height:100vh;background:#fff}
+header{padding:18px 20px;background:#111827;color:#fff;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}.mini{width:38px;height:38px;border-radius:12px;background:#6d5dfc;display:grid;place-items:center}
+.badge{font-size:12px;background:#243047;padding:7px 10px;border-radius:20px}
+.socials{display:flex;gap:10px;padding:18px 20px;overflow:auto}.social{min-width:72px;text-align:center;padding:10px 7px;border:1px solid #e6eaf0;border-radius:14px;font-size:12px}.social b{display:block;font-size:20px;margin-bottom:5px}
+main{padding:4px 20px 30px}.hero{padding:18px 0}.hero h2{margin:0 0 8px;font-size:28px}.hero p{color:#697386;margin:0;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{border:1px solid #e4e8ef;border-radius:18px;padding:18px;background:#fff;box-shadow:0 5px 18px #1720330b}.card h3{margin:0 0 8px}.card p{font-size:13px;color:#697386;min-height:38px}.btn{width:100%;border:0;border-radius:12px;padding:12px;background:#5b4df5;color:#fff;font-weight:700;cursor:pointer}.secondary{background:#eef0ff;color:#4b3ee8}
+.page{display:none}.page.active{display:block}.back{border:0;background:none;color:#5b4df5;font-weight:700;padding:0;margin-bottom:15px;cursor:pointer}
+.list{display:grid;gap:12px}.service{display:flex;justify-content:space-between;align-items:center;border:1px solid #e4e8ef;border-radius:16px;padding:15px}.service small{display:block;color:#697386;margin-top:4px}.price{font-weight:800;margin-right:10px}
+.form{display:grid;gap:10px}.form input,.form select{width:100%;padding:13px;border:1px solid #dce1ea;border-radius:11px;font-size:14px}
+.notice{padding:12px;border-radius:12px;background:#fff7df;color:#765900;font-size:12px;line-height:1.5;margin:15px 0}
+footer{text-align:center;color:#8a93a3;font-size:12px;padding:20px}
+
+.wallet{background:#26334a;border:1px solid #3b4a63;border-radius:12px;padding:8px 11px;font-size:12px;cursor:pointer}.wallet-card{background:linear-gradient(135deg,#111827,#4338ca);color:#fff;border-radius:20px;padding:22px;margin-bottom:14px}.wallet-card span{display:block;color:#c7d2fe;font-size:13px}.wallet-card strong{display:block;font-size:32px;margin-top:8px}.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.pay-card{background:#fff;border:1px solid #e4e8ef;border-radius:14px;padding:15px;cursor:pointer;color:#172033}.pay-card b{display:block;font-size:18px}.pay-card small{display:block;color:#697386;margin-bottom:6px}.pay-card strong{display:block;font-size:15px;letter-spacing:.5px}.pay-card.selected{border:2px solid #5b4df5}
+.order{border:1px solid #e4e8ef;padding:12px;border-radius:10px;margin:8px 0}.success{color:#15803d;font-weight:700}</style>
+
+<style>
+/* Professional logo animations */
+.logo, .brand-logo, .social-logo, .icon, .pay-card::before {
+  animation: gentleFloat 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+.social-logo:nth-child(2) { animation-delay: .25s; }
+.social-logo:nth-child(3) { animation-delay: .5s; }
+.social-logo:nth-child(4) { animation-delay: .75s; }
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.035); }
+}
+
+.pay-card {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.pay-card:hover, .pay-card:active {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(70, 55, 190, .14);
+}
+
+.brand-logo {
+  animation: logoPulse 2.4s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+</style>
+
+</head>
+<body>
+<div class="splash" id="splash"><div class="logo-wrap"><div class="logo">TC</div><h1>T.C.Usd</h1><p>Professional Digital Services</p></div></div>
+
+<div class="app">
+<header><div class="brand"><div class="mini">TC</div>T.C.Usd</div><div class="wallet" onclick="showPage('wallet')">Balance $<span id="topBalance">0.00</span> +</div></header>
+
+<section class="socials">
+<div class="social"><b>f</b>Facebook</div><div class="social"><b>▶</b>YouTube</div><div class="social"><b>◎</b>Instagram</div><div class="social"><b>♪</b>TikTok</div><div class="social"><b>✈</b>WhatsApp</div>
+</section>
+
+<main>
+<div id="home" class="page active">
+<div class="hero"><h2>Choose a Service</h2><p>Explore our digital service packages and place a demo order in a few simple steps.</p></div>
+<div class="grid">
+<div class="card"><h3>Post Boost</h3><p>Promotional packages for posts, videos, stories and profiles.</p><button class="btn" onclick="showPage('boost')">View Packages</button></div>
+<div class="card"><h3>Account Recovery</h3><p>Educational recovery guidance for supported platforms.</p><button class="btn" onclick="showPage('recovery')">View Packages</button></div>
+<div class="card"><h3>Register</h3><p>Create a demo customer profile and manage your demo balance.</p><button class="btn secondary" onclick="showPage('register')">Register</button></div>
+<div class="card"><h3>Profile</h3><p>View your demo account and order history.</p><button class="btn secondary" onclick="showPage('profile')">Open Profile</button></div>
+</div>
+
+</div>
+
+<div id="boost" class="page">
+<button class="back" onclick="showPage('home')">← Back</button><h2>Post Boost Packages</h2>
+<div class="list">
+<div class="service"><div><b>Post Boost</b><small>Promotional demo package</small></div><span class="price">$6</span><button class="btn" style="width:auto" onclick="order('Post Boost','$6')">Order</button></div>
+<div class="service"><div><b>Video Boost</b><small>Promotional demo package</small></div><span class="price">$6</span><button class="btn" style="width:auto" onclick="order('Video Boost','$6')">Order</button></div>
+<div class="service"><div><b>Story Boost</b><small>Promotional demo package</small></div><span class="price">$6</span><button class="btn" style="width:auto" onclick="order('Story Boost','$6')">Order</button></div>
+<div class="service"><div><b>Profile Boost</b><small>Promotional demo package</small></div><span class="price">$8</span><button class="btn" style="width:auto" onclick="order('Profile Boost','$8')">Order</button></div>
+</div></div>
+
+<div id="recovery" class="page">
+<button class="back" onclick="showPage('home')">← Back</button><h2>Account Recovery</h2>
+<div class="notice">Account recovery guidance. Always use the platform’s official recovery process. We do not collect passwords or OTPs.</div>
+<div class="list">
+<div class="service"><div><b>Gmail Recovery Guidance</b><small>Official recovery assistance</small></div><span class="price">$10</span><button class="btn" style="width:auto" onclick="order('Gmail Recovery Guidance','$10')">Order</button></div>
+<div class="service"><div><b>Facebook Recovery Guidance</b><small>Official recovery assistance</small></div><span class="price">$10</span><button class="btn" style="width:auto" onclick="order('Facebook Recovery Guidance','$10')">Order</button></div>
+<div class="service"><div><b>TikTok Recovery Guidance</b><small>Official recovery assistance</small></div><span class="price">$11</span><button class="btn" style="width:auto" onclick="order('TikTok Recovery Guidance','$11')">Order</button></div>
+<div class="service"><div><b>WhatsApp Recovery Guidance</b><small>Official recovery assistance</small></div><span class="price">$14</span><button class="btn" style="width:auto" onclick="order('WhatsApp Recovery Guidance','$14')">Order</button></div>
+</div></div>
+
+<div id="register" class="page">
+<button class="back" onclick="showPage('home')">← Back</button><h2>Register</h2>
+<div class="form"><input id="name" placeholder="Full Name"><input id="email" type="email" placeholder="Email Address"><button class="btn" onclick="register()">Create  Account</button></div>
+<div class="notice">Create your account to manage your services and orders.</div>
+</div>
+
+
+<div id="wallet" class="page">
+<button class="back" onclick="showPage('home')">← Back</button>
+<h2>Wallet & Add Funds</h2>
+<div class="wallet-card"><span>Available Balance</span><strong>$<span id="walletBalance">0.00</span></strong></div>
+<div class="pay-grid">
+<button class="pay-card selected" onclick="selectPay('Rocket')"><b>Rocket</b><small>Rocket</small><strong>01990752839</strong></button>
+</div>
+<div class="card">
+<h3 id="selectedPay">Rocket — Add Funds</h3>
+<div class="form">
+<input id="fundAmount" type="number" min="1" step="0.01" placeholder="Amount in USD">
+<input id="senderNumber" placeholder="Sender mobile number">
+<input id="transactionId" placeholder="Transaction ID / Reference">
+<button class="btn" onclick="submitTopup()">Submit Top-up Request</button>
+</div>
+<p id="topupMsg" class="success"></p>
+</div>
+<div class="notice">Rocket payment number: 01990752839. For production, connect this form to a secure payment provider/backend and verify payments server-side.</div>
+</div>
+
+
+<div id="admin" class="page">
+<button class="back" onclick="showPage('home')">← Back</button>
+<h2>Admin Panel</h2>
+<div class="notice">Virtual balance only. Credits shown here are demo USD and are not real money.</div>
+<div class="card">
+<h3>Credit User Balance</h3>
+<div class="form">
+<input id="adminUserId" placeholder="User ID">
+<input id="adminAmount" type="number" min="0.01" step="0.01" placeholder="Virtual USD amount">
+<input id="adminNote" placeholder="Credit note (optional)">
+<button class="btn" onclick="creditUser()">Add Virtual USD</button>
+</div>
+<p id="adminMsg" class="success"></p>
+</div>
+<div class="card">
+<h3>User Balances</h3>
+<div id="adminUsers"></div>
+</div>
+</div>
+
+<div id="profile" class="page">
+<button class="back" onclick="showPage('home')">← Back</button><h2>Profile</h2>
+<div class="card"><p><b>User ID:</b> <span id="puserid">Not registered</span></p><p><b>Name:</b> <span id="pname">Guest</span></p><p><b>Email:</b> <span id="pemail">Not registered</span></p><p><b> Balance:</b> $<span id="balance">0.00</span></p><p><b>Orders:</b> <span id="orders">0</span></p></div>
+</div>
+
+<footer>T.C.Usd • Professional Digital Services </footer>
+</main>
+</div>
+
+<script>
+setTimeout(()=>{document.getElementById('splash').style.opacity='0';setTimeout(()=>document.getElementById('splash').remove(),450)},2000);
+let data=JSON.parse(localStorage.getItem('tcusd')||'{"name":"Guest","email":"","balance":0,"orders":0}');
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);update()}
+function register(){let n=document.getElementById('name').value.trim(),e=document.getElementById('email').value.trim();if(!n||!e){alert('Please enter your name and email.');return}data.name=n;data.email=e;if(!data.userId)data.userId='TCU-'+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem('tcusd',JSON.stringify(data));alert('Account created. Your User ID is '+data.userId);showPage('profile')}
+function order(service,price){data.orders++;localStorage.setItem('tcusd',JSON.stringify(data));alert(' order created: '+service+' ('+price+'). Payment confirmation is required before an order is processed.');update()}
+function update(){document.getElementById('puserid').textContent=data.userId||'Not registered';document.getElementById('pname').textContent=data.name;document.getElementById('pemail').textContent=data.email||'Not registered';document.getElementById('balance').textContent=Number(data.balance).toFixed(2);document.getElementById('orders').textContent=data.orders;document.getElementById('topBalance').textContent=Number(data.balance||0).toFixed(2);document.getElementById('walletBalance').textContent=Number(data.balance||0).toFixed(2);renderAdminUsers()}
+update();
+
+let selectedMethod="";
+function selectPay(method){
+  selectedMethod=method;
+  document.getElementById('selectedPay').textContent=method+' — Add Funds';
+  document.querySelectorAll('.pay-card').forEach(x=>x.classList.remove('selected'));
+  const btn=[...document.querySelectorAll('.pay-card')].find(x=>x.innerText.includes(method));
+  if(btn) btn.classList.add('selected');
+}
+function submitTopup(){
+  const amount=parseFloat(document.getElementById('fundAmount').value);
+  const sender=document.getElementById('senderNumber').value.trim();
+  const tx=document.getElementById('transactionId').value.trim();
+  if(!selectedMethod){alert('Select Rocket.');return}
+  if(!(amount>0)||!sender||!tx){alert('Please complete all payment fields.');return}
+  // Local prototype: balance is credited only after the user submits a top-up request.
+  // Production should verify payment server-side before crediting.
+  data.balance=Number(data.balance||0)+amount;
+  localStorage.setItem('tcusd',JSON.stringify(data));
+  document.getElementById('topupMsg').textContent='Top-up request submitted. Balance updated in this prototype.';
+  document.getElementById('fundAmount').value='';
+  document.getElementById('senderNumber').value='';
+  document.getElementById('transactionId').value='';
+  update();
+}
+
+function creditUser(){
+  const uid=document.getElementById('adminUserId').value.trim().toUpperCase();
+  const amount=parseFloat(document.getElementById('adminAmount').value);
+  const note=document.getElementById('adminNote').value.trim();
+  if(!uid||!(amount>0)){alert('Enter a valid User ID and amount.');return}
+  const users=JSON.parse(localStorage.getItem('tcusd_users')||'{}');
+  if(!users[uid]) users[uid]={userId:uid,name:'User '+uid,email:'',balance:0,credits:[]};
+  users[uid].balance=Number(users[uid].balance||0)+amount;
+  users[uid].credits.unshift({amount,note,created:new Date().toLocaleString(),type:'Admin Virtual Credit'});
+  localStorage.setItem('tcusd_users',JSON.stringify(users));
+  document.getElementById('adminMsg').textContent='Virtual $'+amount.toFixed(2)+' credited to '+uid+'.';
+  document.getElementById('adminAmount').value='';
+  document.getElementById('adminNote').value='';
+  renderAdminUsers();
+}
+function renderAdminUsers(){
+  const box=document.getElementById('adminUsers'); if(!box)return;
+  const users=JSON.parse(localStorage.getItem('tcusd_users')||'{}');
+  const keys=Object.keys(users);
+  box.innerHTML=keys.length?keys.map(k=>`<div class="order"><b>${k}</b><br>${users[k].name||'User'}<br>Virtual Balance: $${Number(users[k].balance||0).toFixed(2)}</div>`).join(''):'<p>No users yet.</p>';
+}
+</script>
+</body>
+</html>
